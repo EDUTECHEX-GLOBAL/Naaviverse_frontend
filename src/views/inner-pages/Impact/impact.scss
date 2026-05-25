@@ -292,10 +292,10 @@ $primary-grad: linear-gradient(135deg, $green, $green-d);
 // ══════════════════════════════
 .imp-story {
   position: relative;
-  padding: 88px 0;
+   padding: 25px 0; 
   overflow: hidden;
 
-  @media(max-width: 768px) { padding: 60px 0; }
+  @media(max-width: 768px) { padding: 36px 0; }
 }
 
 .imp-story-glow {
