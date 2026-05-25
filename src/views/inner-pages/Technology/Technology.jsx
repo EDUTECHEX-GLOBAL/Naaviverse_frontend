@@ -11,8 +11,8 @@ import {
 } from "react-icons/hi2";
 import './Technology.scss';
 import Footer from '../../../components/footernew/index';
-import technologyImg from './images/technology.png';
-import solutionImage from '../../../assets/images/assets/solution.png';
+import PathEngineImg from './images/Path_Engine.png';
+import SynergyImg from './images/Synergy_1.png';
 
 const HEADER_OFFSET = 80;
 
@@ -209,6 +209,17 @@ const Technology = () => {
             </p>
           </div>
 
+          {/* Path Engine image — now appears right after header, before cards */}
+          <div className="tech-preview-image-block">
+            <div className="tech-image-label">AI PATHWAYS ARCHITECTURE</div>
+            <img
+              src={PathEngineImg}
+              alt="Naavi AI Pathways Engine Architecture"
+              className="tech-preview-img"
+            />
+          </div>
+
+          {/* Cards below image */}
           <div className="tech-pathways-grid">
             <div className="tech-pathways-content">
               <div className="tech-card tech-card-white">
@@ -250,7 +261,7 @@ const Technology = () => {
 
               {/* Solution Image Banner */}
               <div className="tech-solution-banner">
-                <img src={solutionImage} alt="Naavi Solution Architecture" className="tech-solution-image" />
+              
               </div>
             </div>
           </div>
@@ -267,6 +278,17 @@ const Technology = () => {
             </p>
           </div>
 
+          {/* Synergy image — now appears right after header, before cards */}
+          <div className="tech-preview-image-block tech-synergy-preview-block">
+            <div className="tech-image-label">SYNERGY · LLM × KG</div>
+            <img
+              src={SynergyImg}
+              alt="LLM × Knowledge Graph Synergy Architecture"
+              className="tech-preview-img"
+            />
+          </div>
+
+          {/* Two cards below image */}
           <div className="tech-llm-grid">
             <div className="tech-card tech-card-white">
               <div className="tech-module-icon" style={{ background: 'linear-gradient(135deg, #2DB67D, #1a9e6a)' }}>
@@ -298,20 +320,14 @@ const Technology = () => {
             </div>
           </div>
 
-          {/* Synergy Banner */}
-          <div className="tech-synergy-banner">
-            <img src={technologyImg} alt="Technology Architecture" className="tech-graph-visual" />
-
-            <div className="tech-synergy-content">
-              <div className="tech-synergy-label">SYNERGY · LLM × KG</div>
-              <h3 className="tech-synergy-title">
-                Together, this AI architecture moves beyond traditional recommendation systems.
-              </h3>
-              <p className="tech-synergy-text">
-                Naavi generates highly personalized, explainable, and future-aware navigation pathways. By integrating LLMs with Knowledge Graphs through advanced{' '}
-                <span className="tech-mint-bold">GraphRAG frameworks</span>, Naavi builds a continuously evolving intelligence ecosystem capable of understanding not just information — but relationships, possibilities, and human potential itself.
-              </p>
-            </div>
+          {/* Caption below cards */}
+          <div className="tech-synergy-caption-standalone">
+            <p>
+              By integrating LLMs with Knowledge Graphs through advanced{' '}
+              <span className="tech-mint-bold">GraphRAG frameworks</span>, Naavi builds a continuously
+              evolving intelligence ecosystem capable of understanding not just information —
+              but relationships, possibilities, and human potential itself.
+            </p>
           </div>
         </div>
       </section>
