@@ -1,18 +1,6 @@
 import React, { Fragment } from 'react';
 import "./fancyFeatureNineteen.scss";
-import img22 from '../../assets/images/assets/img_23.png';
-
-/* Commented unused illustration imports */
-/*
-import ils15 from "../../assets/images/assets/ils_15.svg";
-import ils15_1 from "../../assets/images/assets/ils_15_1.svg";
-import ils15_2 from "../../assets/images/assets/ils_15_2.svg";
-import ils15_3 from "../../assets/images/assets/ils_15_3.svg";
-import ils15_4 from "../../assets/images/assets/ils_15_4.svg";
-import ils15_5 from "../../assets/images/assets/ils_15_5.svg";
-import ils15_6 from "../../assets/images/assets/ils_15_6.svg";
-import ils15_7 from "../../assets/images/assets/ils_15_7.svg";
-*/
+import img22 from '../../assets/images/assets/img_27.png';
 
 const ProcessContent = [
   {
@@ -48,7 +36,7 @@ const ProcessContent = [
 const FancyFeatureNineteen = () => {
   return (
     <Fragment>
-      <section className="fancy-feature-nineteen">
+     <section className="fancy-feature-nineteen">
         <div className="container">
           <div className="feature-grid">
 
@@ -79,7 +67,7 @@ const FancyFeatureNineteen = () => {
               </ul>
             </div>
 
-            {/* RIGHT SIDE – ONLY img22 */}
+            {/* RIGHT SIDE – IMAGE */}
             <div className="illustration-holder" data-aos="fade-left">
               <img
                 src={img22}
