@@ -48,7 +48,7 @@ export default function SideTogglePanel({ isOpen, onClose, isMobile, inline }) {
             <li className="mobile-sub-item"><Link className="mobile-sub-link" to="/team/founders" onClick={onClose}>Founders</Link></li>
           </ul>
         </li>
-
+   
         <li className="mobile-nav-item">
           <span className="mobile-nav-link" onClick={() => toggleDropdown("impact")}>
             IMPACT{" "}
