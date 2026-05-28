@@ -45,13 +45,15 @@ $border: rgba(0, 0, 0, 0.07);
 
 .ab-green {
   color: $green;
-}
+}  
+
+
 
 .ab-section {
   padding: 48px 0;
 
   @media(max-width:768px) {
-    padding: 40px 0;
+    padding: 56px 0;
   }
 }
 
@@ -68,18 +70,17 @@ $border: rgba(0, 0, 0, 0.07);
 #ab-vision {
   padding-top: 0 !important;
   padding-bottom: 0 !important;
-  overflow: hidden !important;
 
   .ab-vision-row {
-    align-items: stretch !important;
-    min-height: 440px; // ← reduced
+    align-items: stretch !important;  // ← key fix
+    min-height: 520px;
 
     .ab-col-txt {
       display: flex !important;
       flex-direction: column !important;
       justify-content: center !important;
       align-self: stretch !important;
-      padding: 48px 0;
+      padding: 60px 0;
     }
 
     .ab-col-vis {
@@ -87,32 +88,8 @@ $border: rgba(0, 0, 0, 0.07);
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
-      overflow: hidden !important;
     }
   }
-
-  // ← ADD THIS NESTED INSIDE #ab-vision
-  img.ab-vision-image {
-    width: 100% !important;
-    max-width: 100% !important;
-    max-height: 380px !important; // ← controls the size — adjust 360-400px to taste
-    height: auto !important;
-    object-fit: contain !important;
-    object-position: center center !important;
-    border-radius: 0 !important;
-    filter: none !important; // ← removes drop-shadow from .ab-side-image
-  }
-}
-
-// ← KEY CHANGE — add a max-height cap
-.ab-vision-image {
-  width: 100% !important;
-  max-width: 100% !important;
-  max-height: 420px !important; // ← ADD this cap to reduce size
-  height: auto !important;
-  object-fit: contain !important;
-  object-position: center center !important;
-  border-radius: 0;
 }
 
 // two-col layout
@@ -173,6 +150,10 @@ $border: rgba(0, 0, 0, 0.07);
   align-items: center;
   background: linear-gradient(135deg, #f0fdf8 0%, #e8f4ff 50%, #f5f0ff 100%);
   overflow: hidden;
+@media (max-width: 768px) {
+    padding: 48px 0;
+    min-height: unset;
+  }
 
   &::before {
     content: '';
@@ -186,7 +167,7 @@ $border: rgba(0, 0, 0, 0.07);
 
   .ab-container {
     position: relative;
-    padding: 0 12px;
+    padding: 0 12px; 
     z-index: 1;
   }
 
@@ -200,10 +181,11 @@ $border: rgba(0, 0, 0, 0.07);
   }
 
   .ab-center-hd p {
-    color: $text;
-    font-size: 18px;
-    line-height: 1.8;
-  }
+  color: $text;
+  font-size: 18px;
+  line-height: 1.8;
+  text-align: center;   // ← keep center, do NOT add justify
+}
 
   @media(max-width:768px) {
     min-height: 260px;
@@ -235,20 +217,34 @@ h2 {
 .ab-lead {
   font-size: 17px;
   line-height: 1.75;
-  color: $navy;
+  color: $muted;
   font-weight: 400;
   margin-bottom: 16px;
+  text-align: justify;
+  hyphens: none;
+  word-spacing: normal;
 }
 
 p {
   font-size: 15px;
   line-height: 1.72;
-  color: $text;
+  color: $muted;
   margin: 0 0 14px;
+  text-align: justify;
+  hyphens: none;
+  word-spacing: normal;
+  &:last-child { margin: 0; }
+}
 
-  &:last-child {
-    margin: 0;
-  }
+
+// ADD this after the global p block
+.ab-center-hd p,
+.ab-orbit-core p,
+.ab-ring-core p,
+.ab-verse-center,
+.ab-orbit-node p,
+.ab-verse-node {
+  text-align: center;
 }
 
 h4 {
@@ -1291,7 +1287,7 @@ h5 {
 
 .ab-side-image {
   width: 100%;
-  max-width: 100%;
+  max-width: 100%; 
   max-height: 500px; // ← increase from 420px
   height: auto;
   object-fit: contain;
@@ -1326,7 +1322,13 @@ h5 {
   }
 }
 
-
+.ab-vision-image {
+  max-width: 420px;
+  max-height: 320px;
+  width: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
 
 .ab-problem-image {
   width: 120%;
@@ -1345,7 +1347,7 @@ h5 {
   padding-bottom: 40px;
 
   .ab-row {
-    grid-template-columns: 1.5fr 1fr !important; // ← image gets more space
+    grid-template-columns: 1.5fr 1fr !important;  // ← image gets more space
     align-items: stretch !important;
     min-height: 480px;
 
@@ -1397,7 +1399,7 @@ h5 {
   padding-bottom: 0 !important;
 
   .ab-row {
-    grid-template-columns: 1fr 1.3fr !important; // ← more space for image
+    grid-template-columns: 1fr 1.3fr !important;  // ← more space for image
     align-items: stretch !important;
     min-height: 500px;
 
@@ -1439,7 +1441,7 @@ h5 {
   padding-bottom: 0 !important;
 
   .ab-row {
-    grid-template-columns: 1.3fr 1fr !important; // ← image gets more space
+    grid-template-columns: 1.3fr 1fr !important;  // ← image gets more space
     align-items: stretch !important;
     min-height: 500px;
 
@@ -1462,10 +1464,10 @@ h5 {
     align-items: center !important;
     justify-content: center !important;
     align-self: stretch !important;
-    order: -1 !important; // ← image on LEFT
+    order: -1 !important;          // ← image on LEFT
 
     @media (max-width: 900px) {
-      order: 2 !important; // ← image below text on mobile
+      order: 2 !important;         // ← image below text on mobile
     }
   }
 
@@ -1484,13 +1486,11 @@ h5 {
 #ab-verse {
   padding-top: 0 !important;
   padding-bottom: 0 !important;
-  overflow: visible !important; // ← CHANGE from hidden to visible
 
   .ab-row {
-    grid-template-columns: 1fr 1.8fr !important; // ← give image even more column space
+    grid-template-columns: 1fr 1.4fr !important;  // ← more space for image
     align-items: stretch !important;
-    min-height: 560px;
-    overflow: visible;
+    min-height: 500px;
 
     @media (max-width: 900px) {
       grid-template-columns: 1fr !important;
@@ -1511,7 +1511,6 @@ h5 {
     align-items: center !important;
     justify-content: center !important;
     align-self: stretch !important;
-    overflow: visible !important; // ← CHANGE to visible — no clipping
 
     @media (max-width: 900px) {
       order: 2 !important;
@@ -1519,15 +1518,12 @@ h5 {
   }
 
   img.ab-side-image {
-    width: 100% !important; // ← back to 100%, no negative margin tricks
-    max-width: 100% !important;
+    width: 100% !important;
+    max-width: none !important;
     max-height: none !important;
     height: auto !important;
-    margin-left: 0 !important; // ← remove the -5% margin that caused clipping
-    object-fit: contain;
 
     @media (max-width: 900px) {
-      width: 100% !important;
       max-width: 100% !important;
     }
   }

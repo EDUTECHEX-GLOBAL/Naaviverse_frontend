@@ -1,8 +1,20 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+
+// ── Brand tokens (same as loginpage.scss) ─
+$brand-blue:      #185FA5;
+$brand-blue-dark: #0c3e72;
+$brand-blue-mid:  #2c7cb2;
+$brand-light:     #f5f8fc;
+$text-dark:       #0f1f38;
+$text-mid:        #4a5568;
+$text-muted:      #94a3b8;
+$border:          #dde3ef;
+$error-bg:        #fff8f0;
+$error-border:    #f0a05a;
+$error-text:      #7c3d12;
 
 * {
   box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
 }
 
 body {
@@ -11,196 +23,423 @@ body {
   overflow-x: hidden;
 }
 
-/* ===== MAIN LAYOUT ===== */
-.regContainer {
+// ══════════════════════════════════════════
+// ROOT LAYOUT
+// ══════════════════════════════════════════
+.reg-root {
   display: flex;
-  width: 100%;
   height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
 }
 
-/* ===== LEFT IMAGE ===== */
-.regleftside {
-  width: 60%;
-  height: 100vh;
-  background-image: url("./assets/images/regnaavi1.jpg");
-  background-size: cover;
-  background-position: center;
+// ══════════════════════════════════════════
+// LEFT PANEL — full-bleed photo (same as login)
+// ══════════════════════════════════════════
+.reg-left {
+  position: relative;
+  width: 52%;
+  flex-shrink: 0;
+  overflow: hidden;
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(8, 30, 63, 0.88) 0%,
+      rgba(8, 30, 63, 0.4) 45%,
+      rgba(8, 30, 63, 0.1) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 36px 40px;
+    gap: 16px;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 30px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+    width: fit-content;
+    letter-spacing: 0.3px;
+  }
+
+  &__badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.35);
+  }
+
+  &__quote {
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.35;
+    letter-spacing: -0.3px;
+    max-width: 380px;
+  }
+
+  &__stats {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 4px;
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__stat-num {
+    font-size: 19px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+
+  &__stat-label {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.65);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__stat-divider {
+    width: 1px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.25);
+  }
 }
 
-/* ===== RIGHT FORM ===== */
-.regrightside {
-  width: 40%;
-  height: 100vh;
+// ══════════════════════════════════════════
+// RIGHT PANEL
+// ══════════════════════════════════════════
+.reg-right {
+  flex: 1;
+  background: #fff;
+  overflow-y: auto;
   display: flex;
-  justify-content: center;
   align-items: center;
-  background: #ffffff;
+  justify-content: center;
+  padding: 16px 24px;
+
+  &__inner {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+  }
 }
 
-.regrightside > div {
-  width: 420px;
+// ── Logo ──────────────────────────────────
+.reg-logo {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+  align-self: center;
+  margin-bottom: 12px;
 }
 
-/* ===== LOGO ===== */
-.logoimg {
-  width: 70px;
-  margin-bottom: 20px;
+// ── Heading ───────────────────────────────
+.reg-heading {
+  font-size: 24px;
+  font-weight: 500;
+  color: $text-dark;
+  margin-top: 4px;
+  margin-bottom: 0;
+  letter-spacing: -0.4px;
+  // override any global h2 styles
+  font-family: 'DM Sans', 'Segoe UI', sans-serif !important;
 }
 
-/* ===== TITLE ===== */
-h2 {
-  margin-bottom: 25px;
-  font-weight: 700;
+// ── Sub-text ──────────────────────────────
+.reg-sub {
+  font-size: 13px;
+  color: $text-muted;
+  margin-top: 0 !important;   // beats Bootstrap p margin-top
+  margin-bottom: 14px;
+  line-height: 1.5;
 }
 
-/* ===== INPUTS ===== */
-.input1,
-.input2,
-.partnerTypeDropdown {
-  width: 100%;
-  height: 56px;
-  border: 1px solid #2c7cb2;
-  border-radius: 10px;
-  padding: 0 15px;
-  margin-bottom: 20px;
-  font-size: 16px;
-}
-
-.input1 input,
-.input2 input {
-  width: 100%;
-  height: 100%;
-  border: none;
-  outline: none;
-}
-
-/* ===== PASSWORD ROW ===== */
-.passwordWrapper {
-  flex-direction: column; /* was row → now stacks vertically */
-  gap: 0;
-}
-
-.passwordWrapper .input2 {
-  width: 100%;
-}
-
-/* ===== PASSWORD REQUIREMENTS ===== */
-.passreq {
-  font-size: 14px;
-  margin-bottom: 15px;
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-/* ===== NEXT BUTTON ===== */
-.nextStep {
-  width: 100%;
-  height: 56px;
-  background: #2c7cb2;
-  color: white;
-  font-size: 18px;
-  font-weight: 700;
-  border-radius: 10px;
+// ── Form fields ───────────────────────────
+.reg-field {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-/* ===== OTP INPUT ===== */
-.input2 input[type="text"] {
-  letter-spacing: 4px;
-  text-align: center;
-}
-
-/* ===== PASSWORD CARD ===== */
-.passreqCard {
-  background: #fffbec;
-  padding: 20px;
+  border: 1.5px solid $border;
   border-radius: 12px;
-  margin-bottom: 20px;
+  background: $brand-light;
+  margin-bottom: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+
+  &:focus-within {
+    border-color: $brand-blue;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(24, 95, 165, 0.1);
+  }
+
+  &--error {
+    border-color: #f0a05a;
+    background: $error-bg;
+  }
+
+  &__icon {
+    padding-left: 14px;
+    flex-shrink: 0;
+    line-height: 1;
+
+    &--svg {
+      display: flex;
+      align-items: center;
+      color: $text-muted;
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  &__inp {
+    flex: 1;
+    height: 46px;
+    padding: 0 12px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-weight: 400;
+    color: $text-dark;
+    font-family: inherit;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+
+    // OTP centered
+    &--otp {
+      letter-spacing: 6px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+    }
+  }
+
+  // select inherits same styles
+  &__select {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px !important;
+  }
+
+  &__eye-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0 14px 0 0;
+    color: $text-muted;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    transition: color 0.15s;
+
+    &:hover { color: $text-dark; }
+
+    svg { width: 16px; height: 16px; }
+  }
 }
 
-/* ===== MOBILE ===== */
+.reg-passreq-toggle {
+  background: none;
+  border: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: $brand-blue;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+  margin-bottom: 10px;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.15s;
+
+  &:hover {
+    text-decoration-color: $brand-blue;
+    background: none !important;   // ← ADD THIS
+    outline: none;                  // ← ADD THIS
+  }
+
+  &:focus {
+    outline: none;                  // ← ADD THIS
+    background: none !important;   // ← ADD THIS
+  }
+}
+// ── Password requirements card ─────────────
+.reg-passreq-card {
+  background: #fffbec;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reg-passreq-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: $text-mid;
+
+  img {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  &--ok {
+    color: #166534;
+  }
+}
+
+// ── Primary button ────────────────────────
+.reg-btn-primary {
+  width: 100%;
+  height: 48px;
+  background: $brand-blue;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+  transition: background 0.2s, transform 0.1s;
+
+  &:hover:not(:disabled) {
+    background: $brand-blue-dark;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+// ── Ghost / back button ───────────────────
+.reg-btn-ghost {
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  border: 1.5px solid $border;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 400;
+  color: $text-mid;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+
+  &:hover {
+    background: $brand-light;
+    border-color: $brand-blue-mid;
+    color: $brand-blue;
+  }
+}
+
+// ── Error banner ──────────────────────────
+.reg-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: $error-bg;
+  border: 1px solid $error-border;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: $error-text;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+// ── Tablet: shrink left panel ─────────────
+@media (max-width: 1024px) {
+  .reg-left { width: 44%; }
+}
+
 @media (max-width: 900px) {
-  .regleftside {
+  .reg-left { width: 40%; }
+}
+
+// ── Mobile: hide image, full-width form ───
+@media (max-width: 720px) {
+  .reg-root {
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  // Hide the image panel entirely on mobile
+  .reg-left {
     display: none;
   }
 
-  .regrightside {
+  // Form takes full screen
+  .reg-right {
+    flex: 1;
     width: 100%;
-  }
-}
-
-
-@media (max-width: 768px) {
-
-  .regrightside {
-    align-items: flex-start;
-    padding: 30px 20px;
-    overflow-y: auto;
-    height: 100vh;
+    padding: 32px 24px;
+    align-items: center;
+    justify-content: center;
   }
 
-  .regrightside > div {
+  .reg-right__inner {
+    max-width: 100%;
     width: 100%;
   }
 
-  /* ── Stack password fields vertically ── */
-  .passwordWrapper {
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .passwordWrapper .input2 {
-    width: 100%;
-  }
-
-  /* ── Inputs full width ── */
-  .input1,
-  .input2,
-  .partnerTypeDropdown {
-    height: 52px;
-    font-size: 14px;
-    margin-bottom: 14px;
-  }
-
-  /* ── Button ── */
-  .nextStep {
-    height: 52px;
-    font-size: 16px;
-  }
-
-  h2 {
-    font-size: 28px;
-    margin-bottom: 16px;
-  }
-
-  .logoimg {
-    width: 52px;
-    margin-bottom: 14px;
-  }
+  .reg-heading { font-size: 21px; }
 }
 
 @media (max-width: 400px) {
-
-  .regrightside {
-    padding: 20px 14px;
-  }
-
-  .input1,
-  .input2,
-  .partnerTypeDropdown {
-    height: 48px;
-    font-size: 13px;
-  }
-
-  .nextStep {
-    height: 48px;
-    font-size: 15px;
-  }
-
-  h2 {
-    font-size: 24px;
-  }
+  .reg-right { padding: 24px 18px; }
+  .reg-heading { font-size: 19px; }
+  .reg-field__inp { height: 42px; font-size: 13px; }
+  .reg-btn-primary { height: 44px; font-size: 14px; }
+  .reg-btn-ghost { height: 40px; font-size: 12px; }
 }

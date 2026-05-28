@@ -4,7 +4,7 @@ import { useParams, useLocation } from 'react-router-dom';
 import Footer from '../../../../components/footernew/index';
 import './AboutPage.scss';
 
-import whatImg from './images/What is Naavi_1.png';
+import whatImg from './images/What is naavi.png';
 import naaviverseImg from './images/Naaviverse.png';
 import visionImg from './images/Our Vision.png';
 import navigationProblemImg from './images/Navigation Problem.png';
@@ -116,7 +116,7 @@ const AboutPage = () => {
               <div className="ab-col-txt">
                 <h2>Our <span className="ab-green">Vision</span></h2>
                 <p className="ab-lead">
-                  To build the intelligence layer for human growth — where every individual can
+                  To build the intelligence layer for human growth where every individual can
                   navigate toward their highest potential with clarity, purpose, and opportunity.
                 </p>
               </div>
@@ -144,7 +144,7 @@ const AboutPage = () => {
               <div className="ab-col-txt">
                 <h2>The Navigation <span className="ab-green">Problem</span></h2>
                 <p className="ab-lead">
-                  Millions of students and professionals make life-changing decisions with limited guidance, outdated systems, and fragmented information. Naavi solves this with dynamic pathway intelligence.
+                  Millions of students and professionals make life changing decisions with limited guidance, outdated systems, and fragmented information. Naavi solves this with dynamic pathway intelligence.
                 </p>
               </div>
               <div className="ab-col-vis">
@@ -210,7 +210,7 @@ const AboutPage = () => {
                 <h2><span className="ab-green">Naaviverse</span></h2>
                 <p className="ab-lead">
                   The Naaviverse is a living ecosystem of pathways, people, skills, mentors,
-                  institutions, and opportunities — continuously evolving through collective
+                  institutions, and opportunities continuously evolving through collective
                   human intelligence.
                 </p>
               </div>

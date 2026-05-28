@@ -44,19 +44,30 @@
   .fancy-feature-nineteen {
     padding: 40px 0 !important;
 
+    .container {
+      padding: 0 16px;       // ← tighter side padding
+      overflow-x: hidden;    // ← prevent horizontal scroll
+    }
+
     .feature-grid {
       grid-template-columns: 1fr;
       gap: 32px;
     }
 
     .illustration-holder {
-      margin-top: 0 !important; // ← reset on mobile
+      margin-top: 0 !important;
+      display: flex;
+      justify-content: center;   // ← center the image
+      width: 100%;
+      overflow: hidden;          // ← prevent image bleed
     }
 
     .main-illustration {
-      width: 100%;
-      max-width: 420px;
-      margin: 0 auto;
+      width: 100% !important;
+      max-width: 100% !important;  // ← was 420px, let it fill
+      margin: 0 auto !important;
+      margin-left: 0 !important;   // ← remove the -10% desktop offset
+      display: block;
     }
   }
 }
