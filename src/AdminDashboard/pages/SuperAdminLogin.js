@@ -55,7 +55,7 @@ const AdminLogin = () => {
           <img src={logo} alt="Logo" className="logo-image" />
         </div>
 
-        <h2 className="admin-login-title">Super Admin Login</h2>
+        <h5 className="admin-login-title">Website Admin Login</h5>
 
         <form className="admin-login-form" onSubmit={handleSubmit}>
 

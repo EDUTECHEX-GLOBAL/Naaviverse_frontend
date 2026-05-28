@@ -42,6 +42,17 @@
   color: #000;
 }
 
+.side-panel-close:hover {
+  background: transparent !important;
+  outline: none;
+  box-shadow: none;
+}
+
+.side-panel-close:focus {
+  background: transparent !important;
+  outline: none;
+}
+
 .side-panel-overlay {
   position: fixed;
   top: 0;
@@ -325,14 +336,14 @@
       border-radius: 8px;
       border: none;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(34, 115, 230, 0.25);
+box-shadow: 0 2px 8px rgba(34, 115, 230, 0.12);
       transition: background 0.2s ease, transform 0.15s ease;
       text-decoration: none;
 
       &:hover {
         background: #1c62c9;
         transform: translateY(-1px);
-        box-shadow: 0 6px 18px rgba(34, 115, 230, 0.35);
+        box-shadow: 0 3px 10px rgba(34, 115, 230, 0.18);
       }
     }
   }

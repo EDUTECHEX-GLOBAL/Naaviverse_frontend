@@ -51,7 +51,7 @@ $border: rgba(0, 0, 0, 0.07);
   padding: 48px 0;
 
   @media(max-width:768px) {
-    padding: 40px 0;
+    padding: 56px 0;
   }
 }
 
@@ -148,6 +148,10 @@ $border: rgba(0, 0, 0, 0.07);
   align-items: center;
   background: linear-gradient(135deg, #f0fdf8 0%, #e8f4ff 50%, #f5f0ff 100%);
   overflow: hidden;
+@media (max-width: 768px) {
+    padding: 48px 0;
+    min-height: unset;
+  }
 
   &::before {
     content: '';
@@ -211,7 +215,7 @@ h2 {
 .ab-lead {
   font-size: 17px;
   line-height: 1.75;
-  color: $navy;
+  color: $muted;
   font-weight: 400;
   margin-bottom: 16px;
   text-align: justify;
@@ -222,7 +226,7 @@ h2 {
 p {
   font-size: 15px;
   line-height: 1.72;
-  color: $text;
+  color: $muted;
   margin: 0 0 14px;
   text-align: justify;
   hyphens: none;
