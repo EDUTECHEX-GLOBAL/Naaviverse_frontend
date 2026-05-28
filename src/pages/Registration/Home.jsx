@@ -175,10 +175,10 @@ const NewHomePage = () => {
           {/* Logo */}
           <img src={logo} alt="Naavi" className="reg-logo" />
 
-          {/* Heading */}
+          {/* Heading
           <h2 className="reg-heading">
             {showOtp ? "Verify your email" : "Create account"}
-          </h2>
+          </h2> */}
           <div className="reg-sub">
             {showOtp
               ? `Enter the 6-digit code sent to ${userEmail}`

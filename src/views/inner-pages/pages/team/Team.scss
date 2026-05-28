@@ -125,7 +125,7 @@ $border-light: rgba(0, 0, 0, 0.06);
 
 .team-hero-title {
   font-size: clamp(32px, 4vw, 52px);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   color: $navy;
   margin: 0 0 20px;
@@ -134,7 +134,7 @@ $border-light: rgba(0, 0, 0, 0.06);
 
 .team-accent {
   color: $green;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .team-hero-desc {
@@ -514,13 +514,13 @@ $tag-colors: (
     border-bottom: none;
   }
 
-  &:hover {
+ &:hover {
     padding-left: 30px;
 
     .team-driver-circle {
-      background: $green;
-      color: $white;
-      border-color: $green;
+       background: rgba(45, 182, 125, 0.06);
+      color: $green;
+      border-color: rgba(45, 182, 125, 0.35);
     }
   }
 }
@@ -551,8 +551,8 @@ $tag-colors: (
 
 .team-driver-title {
   font-size: 15px;
-  font-weight: 600;
-  color: $navy;
+  font-weight: 400;
+  color: $muted;
   margin: 0 !important; // 👈 remove all margins
   padding: 0 !important;
   line-height: 1.4;
@@ -736,116 +736,147 @@ $tag-colors: (
 }
 
 
-// Building Beyond Section - Light pastel background, dark text
+// Building Beyond Section
 .team-beyond {
-  background: linear-gradient(135deg, #F0F9F4 0%, #E8F3F0 100%);
+  background: #ffffff;
   color: $navy;
   position: relative;
   overflow: hidden;
+  padding: 48px 0;
+
+  @media (max-width: 768px) {
+    padding: 32px 0;
+  }
 }
 
 .team-beyond-badge {
   display: inline-block;
-  padding: 6px 16px;
-  background: rgba(45, 182, 125, 0.12);
-  border: 1px solid rgba(45, 182, 125, 0.25);
+  padding: 4px 12px;
+  background: rgba(45, 182, 125, 0.08);
+  border: 1px solid rgba(45, 182, 125, 0.2);
   border-radius: 40px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   color: $green;
   text-transform: uppercase;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .team-beyond-title {
-  font-size: clamp(32px, 4vw, 44px);
-  font-weight: 700;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 500;
   color: $navy;
-  margin: 0 0 16px;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
 }
 
 .team-beyond-sub {
-  font-size: 16px;
+  font-size: 14px;
   color: $muted;
-  margin: 0 0 10px;
-  font-weight: 500;
+  margin: 0 0 6px;
+  font-weight: 400;
 }
 
 .team-beyond-highlight {
-  font-size: clamp(20px, 3vw, 28px);
-  font-weight: 700;
+  font-size: clamp(16px, 2.2vw, 22px);
+  font-weight: 500;
   color: $green;
-  margin: 0 0 24px;
+  margin: 0 0 16px;
   line-height: 1.3;
+
+  @media (max-width: 768px) {
+    // prevent stretched word-spacing on mobile
+    text-align: left;
+    word-spacing: normal;
+  }
 }
 
 .team-beyond-body {
-font-size: 15px;
-  line-height: 1.75;
-  color: $text-dark;
+  font-size: 14px;
+  line-height: 1.7;
+  color: $muted;
   margin: 0;
   max-width: 90%;
-  text-align: justify;
-  hyphens: none;
-  word-spacing: normal;
+  font-weight: 400;
+  text-align: left;   // remove justify — causes gaps on mobile
+
+  @media (max-width: 900px) {
+    max-width: 100%;
+  }
 }
 
-@media (max-width: 900px) {
-  .team-beyond-body {
+.team-beyond-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 900px) {
+    margin-top: 24px;
+  }
+}
+
+.team-beyond-img {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  display: block;
+
+  @media (max-width: 900px) {
     max-width: 100%;
+    border-radius: 12px;
   }
 }
 
 .team-beyond-cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
+  gap: 16px;
 
-@media (max-width: 480px) {
-  .team-beyond-cards {
+  @media (max-width: 480px) {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 }
 
 .team-beyond-card {
-  padding: 28px 20px;
+  padding: 20px 16px;
   background: $white;
   border: 1px solid $border-light;
-  border-radius: 24px;
+  border-radius: 16px;
   text-align: center;
-  transition: all 0.25s ease;
+  transition: all 0.22s ease;
   cursor: default;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-}
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 
-.team-beyond-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(45, 182, 125, 0.3);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(45, 182, 125, 0.25);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  }
 }
 
 .team-beyond-card-icon {
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 18px;
-  border-radius: 20px;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
-}
+  transition: transform 0.2s;
 
-.team-beyond-card:hover .team-beyond-card-icon {
-  transform: scale(1.05);
+  .team-beyond-card:hover & {
+    transform: scale(1.04);
+  }
 }
 
 .team-beyond-card-label {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 500;
   color: $navy;
   margin: 0;
   letter-spacing: -0.01em;

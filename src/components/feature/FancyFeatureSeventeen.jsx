@@ -277,8 +277,8 @@ const FancyFeatureSeventeen = () => {
         }
 
 .card-title {
-  font-size: 1.4rem;
-  font-weight: 600;
+  font-size: 1.2rem;
+  font-weight: 500;
   color: #1a1f2e;
   margin-bottom: 12px;
   line-height: 1.4;

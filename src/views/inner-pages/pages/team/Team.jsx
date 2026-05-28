@@ -181,9 +181,9 @@ const Team = () => {
         <div className="team-container team-container--two-col">
           <div className="team-beyond-text">
             <span className="team-beyond-badge">BUILDING BEYOND EDTECH</span>
-            <h2 className="team-beyond-title">Naavi is not just a platform.</h2>
+            <h2 className="team-beyond-title">Naavi is not just a platform</h2>
             <p className="team-beyond-sub">It is the foundation of a new category:</p>
-            <p className="team-beyond-highlight">AI-powered human navigation infrastructure.</p>
+            <p className="team-beyond-highlight">AI-powered human navigation infrastructure</p>
             <p className="team-beyond-body">
               The founders envision a world where every learner, professional, and institution can navigate toward meaningful futures with clarity, intelligence, and confidence.
             </p>

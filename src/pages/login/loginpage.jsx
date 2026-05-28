@@ -16,7 +16,7 @@ const BASE_URL = process.env.REACT_APP_API_BASE_URL;
 
 /* ─── Unsplash photos – finance / collaboration theme ─── */
 const LEFT_IMAGE =
-  "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80&auto=format&fit=crop";
+"https://images.pexels.com/photos/1205651/pexels-photo-1205651.jpeg?auto=compress&cs=tinysrgb&w=900"
 
 const Loginpage = () => {
   const navigate = useNavigate();
@@ -355,7 +355,7 @@ const Loginpage = () => {
         <div className="lp-right__inner">
           <img src={logo} alt="Naavi" className="lp-logo" />
 
-          <h2 className="lp-heading">Welcome back</h2>
+          {/* <h2 className="lp-heading">Welcome back</h2> */}
           <p className="lp-sub">Sign in to continue your journey</p>
 
           {/* toggle */}
@@ -429,9 +429,13 @@ const Loginpage = () => {
             Forgot password?
           </button>
 
-          <button className="lp-btn-primary" onClick={handleLogin}>
-            Sign in
-          </button>
+          <button
+  className="lp-btn-primary"
+  onClick={handleLogin}
+  disabled={!email || !password}  // ← add this
+>
+  Sign in
+</button>
 
           <div className="lp-divider">
             <span />
