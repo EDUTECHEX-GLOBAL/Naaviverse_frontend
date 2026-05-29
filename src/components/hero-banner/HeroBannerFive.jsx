@@ -29,13 +29,9 @@ const HeroBannerFive = () => {
                             </div>
                             <ul className="style-none button-group d-flex align-items-center">
                                 <li className="me-4">
-                                    <a
-                                        href="https://generate.naavinetwork.ai"
-                                        target="_blank"
-                                        className="ripple-btn btn-one"
-                                    >
-                                        Generate
-                                    </a>
+                                    <button className="ripple-btn btn-one">
+    Generate
+</button>
                                 </li>
                             </ul>
                         </div>

@@ -388,11 +388,12 @@ const ThemeMainMenu = () => {
         </ul>
 
         {/* CTA */}
-        <div className="nav-auth-buttons">
-          <button className="get-started-btn" onClick={() => go('/login')}>
-            Get Started
-          </button>
-        </div>
+        {/* CTA */}
+<div className="nav-auth-buttons">
+  <button className="get-started-btn">
+    Get Started
+  </button>
+</div>
       </div>
     </Fragment>
   );
