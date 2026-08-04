@@ -8,7 +8,8 @@ const Footer = () => {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
-  const BASE_URL = process.env.REACT_APP_API_BASE_URL;
+  const BASE_URL = process.env.REACT_APP_API_BASE_URL || "https://naaviverse-render.onrender.com";
+  const cleanBaseUrl = BASE_URL.replace(/\/+$/, '');
 
   const handleSubscribe = async (e) => {
     e.preventDefault();
@@ -18,7 +19,7 @@ const Footer = () => {
       return;
     }
     try {
-      const res = await axios.post(`${BASE_URL}/api/admin-subscribe`, { email });
+      const res = await axios.post(`${cleanBaseUrl}/api/admin-subscribe`, { email });
       if (res.status === 201) {
         setMessage("Subscription successful!");
         setIsSuccess(true);
