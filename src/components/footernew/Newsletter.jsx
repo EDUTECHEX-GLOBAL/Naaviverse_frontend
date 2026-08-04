@@ -27,7 +27,16 @@ export default function Newsletter({ title, subtitle, placeholder }) {
         setEmail("");
       }
     } catch (err) {
-      setMessage("Error subscribing. Please try again later.");
+      const serverMsg = err.response?.data?.message;
+      if (
+        err.response?.status === 400 ||
+        err.response?.status === 409 ||
+        (serverMsg && (serverMsg.toLowerCase().includes("already") || serverMsg.toLowerCase().includes("exist")))
+      ) {
+        setMessage("You have already used this email, please use a different email.");
+      } else {
+        setMessage(serverMsg || "You have already used this email, please use a different email.");
+      }
       setIsSuccess(false);
       console.error(err);
     }

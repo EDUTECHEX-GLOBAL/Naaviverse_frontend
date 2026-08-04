@@ -301,11 +301,35 @@ export default function SideTogglePanel({ isOpen, onClose, isMobile }) {
 
               <div className="mobile-cta-box">
                 <button
-                  onClick={onClose}
+                  onClick={() => {
+                    const subBox = document.getElementById("mobile-subscribe-section");
+                    if (subBox) {
+                      subBox.scrollIntoView({ behavior: "smooth" });
+                    }
+                  }}
                   className="mobile-get-started-btn"
                 >
                   Get Started
                 </button>
+              </div>
+
+              {/* 📱 MOBILE SUBSCRIBE & CONTACT SECTION */}
+              <div id="mobile-subscribe-section" className="mt-4 pt-3 border-top">
+                <div className="side-panel-box">
+                  <ContactInfoWidget title="Contact Us" withIcon />
+                </div>
+
+                <div className="side-panel-box">
+                  <Newsletter
+                    title="Subscribe"
+                    subtitle="Subscribe to the list to get pilot access to the platform and updates"
+                    placeholder="example@gmail.com"
+                  />
+                </div>
+
+                <div className="side-panel-box">
+                  <SocialWidget />
+                </div>
               </div>
             </div>
           ) : (
