@@ -300,13 +300,12 @@ export default function SideTogglePanel({ isOpen, onClose, isMobile }) {
               </ul>
 
               <div className="mobile-cta-box">
-                <Link
-                  to="/login"
+                <button
                   onClick={onClose}
                   className="mobile-get-started-btn"
                 >
                   Get Started
-                </Link>
+                </button>
               </div>
             </div>
           ) : (
@@ -325,7 +324,7 @@ export default function SideTogglePanel({ isOpen, onClose, isMobile }) {
               <div className="side-panel-box">
                 <Newsletter
                   title="Subscribe"
-                  subtitle="Subscribe to our newsletters to get the latest news and updates"
+                  subtitle="Subscribe to the list to get pilot access to the platform and updates"
                   placeholder="example@gmail.com"
                 />
               </div>
