@@ -130,7 +130,6 @@ const AboutPage = () => {
           </div>
         </section>
 
-        {/* ── OUR VISION ── */}
         <section id="ab-vision" className="ab-section ab-alt-soft">
           <div className="ab-container">
             <div className="ab-grid ab-grid--img-right">
