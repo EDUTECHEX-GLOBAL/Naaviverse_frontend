@@ -551,3 +551,34 @@ $success: #27ae60;
   }
 }
 
+// Mobile typography polish only: cleaner justified paragraph copy.
+@media (max-width: 576px) {
+  .contact-hero-desc,
+  .contact-info-desc {
+    font-size: 13.25px !important;
+    line-height: 1.66 !important;
+    text-align: justify !important;
+    text-align-last: left;
+    text-justify: inter-word;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+    -ms-hyphens: none !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    white-space: normal;
+    word-spacing: -0.08em !important;
+    letter-spacing: -0.003em;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .contact-hero-desc,
+  .contact-info-desc {
+    font-size: 12.9px !important;
+    line-height: 1.62 !important;
+    word-spacing: -0.09em !important;
+  }
+}
+

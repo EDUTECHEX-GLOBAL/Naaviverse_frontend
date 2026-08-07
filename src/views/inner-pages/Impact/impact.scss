@@ -1074,3 +1074,32 @@ $primary-grad: linear-gradient(135deg, $green, $green-d);
     max-height: 220px !important;
   }
 }
+
+// Mobile typography polish only: Impact paragraphs stay justified without loose gaps.
+@media (max-width: 576px) {
+  .imp-story-desc {
+    font-size: 13.2px !important;
+    line-height: 1.66 !important;
+    text-align: justify !important;
+    text-align-last: left;
+    text-justify: inter-word;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+    -ms-hyphens: none !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    white-space: normal;
+    word-spacing: -0.08em !important;
+    letter-spacing: -0.003em;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .imp-story-desc {
+    font-size: 12.85px !important;
+    line-height: 1.62 !important;
+    word-spacing: -0.09em !important;
+  }
+}

@@ -581,3 +581,62 @@ h2, .ab-heading {
   }
 }
 
+// Mobile typography polish only: justified text without hyphenation.
+@media (max-width: 576px) {
+  .ab-page {
+    .ab-body,
+    .ab-body--center {
+      font-size: 13.25px;
+      text-align: justify !important;
+      text-align-last: left;
+      text-justify: inter-word;
+      hyphens: none !important;
+      -webkit-hyphens: none !important;
+      -ms-hyphens: none !important;
+      word-break: normal;
+      overflow-wrap: normal;
+      white-space: normal;
+      word-spacing: -0.08em !important;
+      letter-spacing: -0.003em;
+      line-height: 1.66;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .ab-tech-card p {
+      font-size: 12.25px;
+      text-align: justify !important;
+      text-align-last: left;
+      text-justify: inter-word;
+      hyphens: none !important;
+      -webkit-hyphens: none !important;
+      -ms-hyphens: none !important;
+      word-break: normal;
+      overflow-wrap: normal;
+      white-space: normal;
+      word-spacing: -0.07em !important;
+      letter-spacing: -0.002em;
+      line-height: 1.62;
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .ab-page {
+    .ab-body,
+    .ab-body--center {
+      font-size: 12.9px;
+      line-height: 1.62;
+      word-spacing: -0.09em !important;
+    }
+
+    .ab-tech-card p {
+      font-size: 12px;
+      line-height: 1.6;
+      word-spacing: -0.08em !important;
+    }
+  }
+}
+
