@@ -47,7 +47,6 @@ import HomeDashboard from "./AdminDashboard/components/Home";
 import ContactList from "./AdminDashboard/components/ContactList";
 import SubscriptionList from "./AdminDashboard/components/SubscriptionList";
 import VisitorsList from "./AdminDashboard/components/VisitorsList";
-import MarketplaceAssistance from "./AdminDashboard/components/MarketplaceAssistance";
 
 /* ================= OTHER ================= */
 import PurchaseSuccess from "./pages/PurchaseSuccess";
@@ -166,7 +165,6 @@ function App() {
             <Route path="admin-contact" element={<ContactList />} />
             <Route path="admin-subscribe" element={<SubscriptionList />} />
             <Route path="admin-visitors" element={<VisitorsList />} />
-            <Route path="admin-marketplace-assistance" element={<MarketplaceAssistance />} />
           </Route>
 
           {/* ================= PURCHASE ================= */}
